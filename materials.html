@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stilo | Proprietary Engineering</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           1. CSS VARIABLES & RESET
+           ========================================== */
+        :root {
+            --bg-main: #050505;
+            --bg-surface: #111111;
+            --gold: #D4AF37;
+            --text-light: #FFFFFF;
+            --text-muted: #888888;
+            --font-heading: 'Playfair Display', serif;
+            --font-ui: 'Poppins', sans-serif;
+            --font-tech: 'Orbitron', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        html, body {
+            background-color: var(--bg-main); color: var(--text-light);
+            font-family: var(--font-ui); 
+            height: 100vh; 
+            overflow: hidden; /* Keeps it behaving like a native app */
+        }
+
+        /* ==========================================
+           2. SENSORY LUXURY (Noise & Cursor)
+           ========================================== */
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 9998; opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .cursor-dot {
+            width: 8px; height: 8px; background-color: var(--gold); border-radius: 50%;
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            pointer-events: none; z-index: 10000; transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+
+        .cursor-outline {
+            width: 40px; height: 40px; border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 50%;
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            pointer-events: none; z-index: 9999; transition: width 0.3s, height 0.3s, transform 0.1s ease-out;
+        }
+
+        .cursor-hover .cursor-dot { width: 0; height: 0; }
+        .cursor-hover .cursor-outline {
+            width: 80px; height: 80px; background-color: rgba(255,255,255,0.1); border-color: var(--text-light);
+            backdrop-filter: invert(1);
+        }
+
+        /* ==========================================
+           3. UI CONTROLS & PAGINATION
+           ========================================== */
+        .header-ui {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 40px 5%;
+            display: flex; justify-content: space-between; align-items: center; z-index: 100;
+        }
+
+        .back-nav a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 0.2rem; transition: color 0.3s ease;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .back-nav a:hover { color: var(--gold); }
+        .back-nav a::before { content: '←'; font-size: 1.2rem; transition: transform 0.3s ease; }
+        .back-nav a:hover::before { transform: translateX(-5px); }
+
+        .pagination {
+            font-family: var(--font-tech); font-size: 1.2rem; color: var(--gold);
+            letter-spacing: 0.2rem; display: flex; align-items: baseline; gap: 5px;
+        }
+        .pagination span { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* ==========================================
+           4. SPLIT SCREEN LAYOUT (DESKTOP)
+           ========================================== */
+        .materials-container {
+            display: flex; height: 100vh; width: 100vw;
+            opacity: 0; animation: fadeIn 1.5s 0.2s forwards cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* LEFT PANEL: Navigation */
+        .materials-nav {
+            width: 45%; padding: 0 5%; display: flex; flex-direction: column;
+            justify-content: center; position: relative; z-index: 10;
+        }
+
+        .section-subtitle {
+            color: var(--gold); text-transform: uppercase; letter-spacing: 0.2rem;
+            font-size: 0.8rem; margin-bottom: 3rem; font-weight: 500;
+        }
+
+        .material-list { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+
+        .material-item {
+            font-family: var(--font-heading); font-size: clamp(2rem, 3.5vw, 4.5rem);
+            color: rgba(255,255,255,0.2); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative; width: max-content;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.1);
+        }
+
+        .material-item:hover { color: rgba(255,255,255,0.8); padding-left: 20px; -webkit-text-stroke: 0px; }
+        
+        .material-item.active {
+            color: var(--text-light); font-style: italic; padding-left: 40px;
+            -webkit-text-stroke: 0px; text-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .material-item::before {
+            content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+            width: 0px; height: 2px; background: var(--gold); transition: width 0.5s ease;
+        }
+        .material-item.active::before { width: 30px; }
+
+        /* RIGHT PANEL: Displays */
+        .materials-display { width: 55%; position: relative; background: var(--bg-surface); overflow: hidden; }
+
+        .display-slide {
+            position: absolute; inset: 0; display: flex; flex-direction: column;
+            justify-content: flex-end; padding: 5% 10% 8% 10%; z-index: 1;
+            /* Cinematic Masking */
+            clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+            transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .display-slide.active { z-index: 2; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+
+        .slide-bg {
+            position: absolute; inset: -5%; width: 110%; height: 110%;
+            object-fit: cover; z-index: -2; filter: brightness(0.6) contrast(1.1);
+            transform: scale(1.1); transition: transform 2s ease-out;
+        }
+
+        .display-slide.active .slide-bg { animation: slowZoom 20s linear infinite alternate; }
+        @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+        /* Powerful Gradient Overlay for Text Readability */
+        .display-slide::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0) 100%);
+            z-index: -1;
+        }
+
+        /* --- STAGGERED CONTENT ANIMATIONS --- */
+        .slide-content h2, .slide-content p, .tech-specs {
+            transform: translateY(40px); opacity: 0;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+        }
+
+        .display-slide.active .slide-content h2 { transform: translateY(0); opacity: 1; transition-delay: 0.4s; }
+        .display-slide.active .slide-content p { transform: translateY(0); opacity: 1; transition-delay: 0.5s; }
+        .display-slide.active .tech-specs { transform: translateY(0); opacity: 1; transition-delay: 0.6s; }
+
+        .slide-content h2 { font-family: var(--font-heading); font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--gold); margin-bottom: 1rem; line-height: 1.1; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .slide-content p { color: rgba(255, 255, 255, 0.85); font-size: 1.05rem; line-height: 1.7; max-width: 90%; margin-bottom: 2.5rem; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+
+        /* --- TECHNICAL SPECIFICATIONS GRID --- */
+        .tech-specs {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3); padding-top: 2rem;
+        }
+        .spec-item .spec-label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+        .spec-item .spec-value { display: block; font-family: var(--font-tech); font-size: 1.4rem; color: var(--text-light); text-shadow: 0 2px 10px rgba(0,0,0,0.5);}
+
+        /* ==========================================
+           5. MOBILE RESPONSIVE (APP-LIKE EXPERIENCE)
+           ========================================== */
+        @media screen and (max-width: 1024px) {
+            /* Keep it locked to screen size, no vertical scrolling */
+            html, body { overflow: hidden; } 
+            
+            .materials-container { flex-direction: column; height: 100vh; }
+            
+            /* Header adjustments */
+            .header-ui { padding: 20px 5%; background: linear-gradient(to bottom, rgba(5,5,5,1), rgba(5,5,5,0)); border: none; }
+
+            /* Navigation becomes a horizontal scrolling tab bar */
+            .materials-nav { 
+                width: 100%; height: auto; 
+                padding: 80px 5% 15px 5%; /* Pushed under header */
+                background: var(--bg-main); z-index: 20; 
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+            .section-subtitle { margin-bottom: 1rem; }
+            
+            .material-list { 
+                flex-direction: row; overflow-x: auto; gap: 2rem; 
+                padding-bottom: 5px; scrollbar-width: none; /* Firefox */
+            }
+            .material-list::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+            .material-item { 
+                font-size: 1.5rem; white-space: nowrap; 
+                padding-left: 0 !important; -webkit-text-stroke: 0px; 
+                color: rgba(255,255,255,0.4);
+            }
+            .material-item.active { color: var(--gold); }
+            
+            /* Change active indicator to a bottom underline instead of side line */
+            .material-item::before { display: none; }
+            .material-item::after { 
+                content: ''; position: absolute; bottom: -5px; left: 0; 
+                width: 0; height: 2px; background: var(--gold); transition: width 0.3s ease;
+            }
+            .material-item.active::after { width: 100%; }
+
+            /* Display area takes up the rest of the screen */
+            .materials-display { width: 100%; flex: 1; height: auto; }
+            
+            .display-slide { padding: 5% 5% 8% 5%; }
+            .slide-content h2 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+            .slide-content p { font-size: 0.95rem; line-height: 1.5; max-width: 100%; margin-bottom: 1.5rem; }
+            
+            .tech-specs { grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 1.5rem; }
+            .spec-item .spec-label { font-size: 0.65rem; letter-spacing: 0.05rem; }
+            .spec-item .spec-value { font-size: 1.1rem; }
+
+            /* Disable custom cursor on touch devices */
+            .cursor-dot, .cursor-outline { display: none; }
+            * { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div class="header-ui">
+        <div class="back-nav">
+            <a href="index.html" class="magnetic">Return to Collection</a>
+        </div>
+        <div class="pagination">
+            <span id="current-slide">01</span> / 04
+        </div>
+    </div>
+
+    <div class="materials-container">
+        
+        <div class="materials-nav">
+            <div class="section-subtitle">Proprietary Engineering</div>
+            <ul class="material-list">
+                <li class="material-item active magnetic" data-target="mat-ceramic" data-index="01">High-Tech Ceramic</li>
+                <li class="material-item magnetic" data-target="mat-sapphire" data-index="02">Sapphire Crystal</li>
+                <li class="material-item magnetic" data-target="mat-gold" data-index="03">18K Sedna™ Gold</li>
+                <li class="material-item magnetic" data-target="mat-liquidmetal" data-index="04">Liquidmetal™</li>
+            </ul>
+        </div>
+
+        <div class="materials-display" id="display-area">
+            
+            <div class="display-slide active" id="mat-ceramic">
+                <img src="https://images.watchfinder.co.uk/images/watchfinderimages/media/articles/feature_ceramicwatches_hublot-2016-11-02-04-58-24-276.jpg" class="slide-bg" alt="Ceramic">
+                <div class="slide-content">
+                    <h2>Zirconium Oxide [ZrO2]</h2>
+                    <p>Forged at temperatures exceeding 20,000°C, our proprietary ceramic powder is transformed into an impenetrable shield. It offers unparalleled scratch resistance and features a deep, lustrous color that will never fade under UV exposure.</p>
+                    
+                    <div class="tech-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Vickers Hardness</span>
+                            <span class="spec-value">1,250 HV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Sintering Temp</span>
+                            <span class="spec-value">20,000°C</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Weight vs Steel</span>
+                            <span class="spec-value">-30%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="display-slide" id="mat-sapphire">
+                <img src="https://cdn3.ethoswatches.com/the-watch-guide/wp-content/uploads/2024/08/Finest-Moser-Streamliner-Watches-H-Moser-Streamliner-Tourbillon-Vantablack-MastM.jpg" class="slide-bg" alt="Sapphire">
+                <div class="slide-content">
+                    <h2>Synthetic Corundum</h2>
+                    <p>Grown over weeks using the Verneuil process, our crystals are machined using only diamond-tipped tools. Coated with anti-reflective treatment on both sides for absolute optical clarity, creating an invisible shield over the dial.</p>
+                    
+                    <div class="tech-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Mohs Hardness</span>
+                            <span class="spec-value">9.0</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Refractive Index</span>
+                            <span class="spec-value">1.76</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">AR Coating</span>
+                            <span class="spec-value">Double Sided</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="display-slide" id="mat-gold">
+                <img src="https://i.ytimg.com/vi/uCqxsqH2fF8/maxresdefault.jpg" class="slide-bg" alt="Gold">
+                <div class="slide-content">
+                    <h2>18K Sedna™ Gold</h2>
+                    <p>A bespoke, fiery alloy created in our private foundry. By blending pure gold with exact ratios of copper and palladium, we have engineered a unique rose gold that permanently resists the fading and discoloration that plagues standard 18K alloys.</p>
+                    
+                    <div class="tech-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Purity</span>
+                            <span class="spec-value">> 75% Au</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Alloy Elements</span>
+                            <span class="spec-value">Cu + Pd</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Luster Rating</span>
+                            <span class="spec-value">Eternal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="display-slide" id="mat-liquidmetal">
+                <img src="https://cdn.prod.website-files.com/65e8bd35e354a4c4e93cc4be/65e8bd35e354a4c4e93cc4ef_img-hero-1.webp" class="slide-bg" alt="Liquidmetal">
+                <div class="slide-content">
+                    <h2>Liquidmetal™ Alloy</h2>
+                    <p>An amorphous metallic alloy with an entirely disordered atomic structure. It cools at half the rate of titanium yet boasts three times its hardness. We seamlessly bond this metal into our ceramic bezels to create diving scales of flawless brilliance.</p>
+                    
+                    <div class="tech-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Yield Strength</span>
+                            <span class="spec-value">> 1000 MPa</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Atomic Structure</span>
+                            <span class="spec-value">Amorphous</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Hardness Ratio</span>
+                            <span class="spec-value">3x Titanium</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Custom Magnetic Cursor ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        const magneticElements = document.querySelectorAll('a, .magnetic');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            if (cursorDot) {
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+            }
+            if (cursorOutline) {
+                cursorOutline.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 150, fill: "forwards" });
+            }
+        });
+
+        magneticElements.forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+
+        // --- 2. Advanced Material Tabs & Pagination ---
+        const navItems = document.querySelectorAll('.material-item');
+        const slides = document.querySelectorAll('.display-slide');
+        const paginationNumber = document.getElementById('current-slide');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                if(this.classList.contains('active')) return;
+
+                // Update Nav States
+                navItems.forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+
+                // Update Pagination Number
+                paginationNumber.innerText = this.getAttribute('data-index');
+
+                // Ensure the clicked tab scrolls into view nicely on mobile
+                if(window.innerWidth <= 1024) {
+                    this.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+
+                // Update Display Slides
+                const targetId = this.getAttribute('data-target');
+                
+                slides.forEach(slide => {
+                    if(slide.classList.contains('active')) {
+                        slide.style.zIndex = '1';
+                        slide.classList.remove('active');
+                    } else {
+                        slide.style.zIndex = '0';
+                    }
+                });
+
+                const targetSlide = document.getElementById(targetId);
+                targetSlide.style.zIndex = '2';
+                targetSlide.classList.add('active');
+            });
+        });
+
+        // --- 3. Subtle Parallax on Right Panel Images ---
+        const displayArea = document.getElementById('display-area');
+        
+        displayArea.addEventListener('mousemove', (e) => {
+            const activeBg = document.querySelector('.display-slide.active .slide-bg');
+            if (!activeBg) return;
+
+            const rect = displayArea.getBoundingClientRect();
+            const x = e.clientX - rect.left - (rect.width / 2);
+            const y = e.clientY - rect.top - (rect.height / 2);
+
+            const moveX = (x * -0.015);
+            const moveY = (y * -0.015);
+
+            activeBg.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.15)`;
+        });
+
+        displayArea.addEventListener('mouseleave', () => {
+            const activeBg = document.querySelector('.display-slide.active .slide-bg');
+            if (activeBg) activeBg.style.transform = `translate(0, 0) scale(1.15)`;
+        });
+    </script>
+</body>
+</html>

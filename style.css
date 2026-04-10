@@ -1,0 +1,1805 @@
+:root {
+    --bg-main: #050505;
+    --bg-surface: #111111;
+    --gold: #D4AF37;
+    --gold-dark: #aa8929;
+    --text-light: #FFFFFF;
+    --text-muted: #A0A0A0;
+    --font-heading: 'Playfair Display', serif;
+    --font-ui: 'Poppins', sans-serif;
+    --font-tech: 'Orbitron', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+    /* Hides default cursor */
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-main);
+    color: var(--text-light);
+    font-family: var(--font-ui);
+    /* Removed overflow-x: hidden from here */
+}
+
+body {
+    /* Changed hidden to clip to fix the sticky section! */
+    overflow-x: clip;
+}
+
+/* --- Extreme Luxury Elements --- */
+
+/* 1. Filmic Noise Overlay */
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 2. Custom Magnetic Cursor */
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10000;
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.3s, height 0.3s, background-color 0.3s, transform 0.1s ease-out;
+}
+
+/* Hover states for cursor */
+.cursor-hover .cursor-dot {
+    width: 0;
+    height: 0;
+}
+
+.cursor-hover .cursor-outline {
+    width: 60px;
+    height: 60px;
+    background-color: var(--text-light);
+    border-color: transparent;
+    mix-blend-mode: difference;
+    /* Creates beautiful color inversion on hover */
+}
+
+/* 3. Cinematic Preloader */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-main);
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+}
+
+.loader-text {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    letter-spacing: 0.5rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.loader-text .dot {
+    color: var(--gold);
+    animation: blink 1.5s infinite;
+}
+
+.loader-bar {
+    width: 200px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.loader-progress {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    animation: loadBar 2s ease-in-out forwards;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes loadBar {
+    0% {
+        width: 0;
+    }
+
+    50% {
+        width: 70%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+/* --- Global Utilities --- */
+.section {
+    position: relative;
+    padding: 6rem 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.container {
+    width: 85%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.gold-accent {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+}
+
+/* --- Navigation (Smart & Premium) --- */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 10vh;
+    z-index: 100;
+    /* Faster transition for snappy hide/show feel */
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, backdrop-filter 0.4s ease;
+    background: transparent;
+}
+
+nav.scrolled {
+    background: rgba(5, 5, 5, 0.75);
+    backdrop-filter: blur(20px);
+    /* Heavy glassmorphism */
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    /* Subtle gold border instead of white */
+}
+
+/* The New Scroll Progress Bar */
+.scroll-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--gold);
+    width: 0%;
+    /* Will be controlled by JS */
+    z-index: 101;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+    transition: width 0.1s ease-out;
+}
+
+.nav-container {
+    width: 85%;
+    max-width: 1400px;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 2.5rem;
+    color: var(--text-light);
+    font-family: var(--font-heading);
+    font-style: italic;
+    cursor: pointer;
+}
+
+.navlinks {
+    display: flex;
+    gap: 3.5rem;
+    /* Slightly wider gap for breathing room */
+}
+
+.navlinks li {
+    list-style: none;
+}
+
+.navlinks li a {
+    text-decoration: none;
+    color: var(--text-light);
+    /* Brighter default text */
+    opacity: 0.7;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15rem;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.navlinks li a:hover,
+.navlinks li a.active {
+    opacity: 1;
+    color: var(--gold);
+}
+
+.navlinks li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.navlinks li a:hover::after,
+.navlinks li a.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Sleeker 2-Line Hamburger */
+.hamburger {
+    display: none;
+    z-index: 101;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.line {
+    width: 30px;
+    height: 1px;
+    /* Thinner lines */
+    background: var(--text-light);
+    margin: 8px 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Buttons --- */
+button {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+}
+
+.prm-btn {
+    background: var(--gold);
+    color: var(--bg-main);
+    border: 1px solid var(--gold);
+    padding: 1rem 2rem;
+}
+
+.prm-btn:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+.sec-btn {
+    background: transparent;
+    color: var(--text-light);
+    border: 1px solid var(--text-light);
+    padding: 1rem 2rem;
+}
+
+.sec-btn:hover {
+    background: var(--text-light);
+    color: var(--bg-main);
+}
+
+.btn-container {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.hover-sweep {
+    position: relative;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 1rem 2.5rem;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hover-sweep::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gold);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.hover-sweep:hover::before {
+    transform: scaleX(1);
+}
+
+.hover-sweep:hover {
+    color: var(--bg-main);
+}
+
+/* --- Section One: Hero --- */
+.section-one {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 10vh;
+}
+
+.hero-background-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 15vw;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.02);
+    white-space: nowrap;
+    z-index: 0;
+    pointer-events: none;
+    transition: transform 0.1s ease-out;
+}
+
+.section-one header {
+    width: 85%;
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1;
+}
+
+.section-one .content {
+    flex: 1;
+}
+
+.subtitle {
+    color: var(--gold);
+    letter-spacing: 0.3rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.header-heading {
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-family: var(--font-heading);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.header-heading span {
+    font-style: italic;
+    color: var(--gold);
+}
+
+.product-name {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--text-muted);
+}
+
+.header-pricing {
+    font-size: 2rem;
+    font-family: var(--font-tech);
+    margin: 1.5rem 0;
+    color: var(--text-light);
+}
+
+.image-container {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.glow-circle {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.header-image {
+    width: 100%;
+    max-width: 500px;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.floating {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* --- Section Two: Product Spotlight --- */
+.section-two-container {
+    background: var(--bg-surface);
+    padding: 6rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.section-two-inner-container {
+    width: 85%;
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+}
+
+.section-two-inner-container .content {
+    flex: 1;
+}
+
+.section-two-heading {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-two-para {
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.section-two-pricing {
+    font-family: var(--font-tech);
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 2rem;
+}
+
+.section-two-image {
+    width: 100%;
+    max-width: 450px;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+    transition: transform 0.5s ease;
+}
+
+.section-two-inner-container:hover .section-two-image {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* --- Section Three: Arrivals (3D Tilt Ready) --- */
+.card-container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    perspective: 1000px;
+}
+
+.card {
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    transform-style: preserve-3d;
+    transition: transform 0.1s;
+}
+
+.card-inner {
+    background: var(--bg-surface);
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: translateZ(30px);
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover .card-inner {
+    box-shadow: 0 20px 50px rgba(212, 175, 55, 0.15);
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+.card-img-wrapper {
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+    transform: translateZ(50px);
+}
+
+.card-image {
+    max-height: 100%;
+    transition: transform 0.5s ease;
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5));
+}
+
+.card:hover .card-image {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.card h2 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    transform: translateZ(40px);
+}
+
+.card-pricing {
+    font-family: var(--font-tech);
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    transform: translateZ(30px);
+}
+
+.card .sec-btn {
+    transform: translateZ(20px);
+    width: 100%;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.card:hover .sec-btn {
+    background: var(--gold);
+    color: var(--bg-main);
+    border-color: var(--gold);
+}
+
+/* --- Section Four: Offers --- */
+.section-four-container {
+    height: 70vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("images/watch.jpg");
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.section-four-offer {
+    font-family: var(--font-tech);
+    font-size: 5rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.section-four-heading {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.offer-subtext {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+}
+
+/* --- Section Five: Collections Grid --- */
+.grid-card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 250px;
+    gap: 1.5rem;
+    perspective: 1000px;
+}
+
+.grid-card {
+    position: relative;
+    border-radius: 4px;
+    transform-style: preserve-3d;
+}
+
+.grid-inner {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    transform: translateZ(20px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.grid-card:nth-child(1) {
+    grid-row: span 2;
+}
+
+.grid-card:nth-child(1) .grid-inner {
+    background-image: url("images/rado\ watch.jpg");
+}
+
+.grid-card:nth-child(2) .grid-inner {
+    background-image: url("images/geneve\ watch.jpg");
+}
+
+.grid-card:nth-child(3) {
+    grid-row: span 2;
+}
+
+.grid-card:nth-child(3) .grid-inner {
+    background-image: url("images/tissot\ watch.jpg");
+}
+
+.grid-card:nth-child(4) .grid-inner {
+    background-image: url("images/cartier\ watch.jpg");
+}
+
+.grid-card:nth-child(5) .grid-inner {
+    background-image: url("images/omega\ watch.jpg");
+}
+
+.grid-card:nth-child(6) .grid-inner {
+    background-image: url("images/fitron\ watch.jpg");
+}
+
+.grid-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2));
+    opacity: 0.6;
+    transition: opacity 0.4s ease;
+}
+
+.grid-card:hover .grid-inner::before {
+    opacity: 0.9;
+}
+
+.grid-card::after {
+    content: attr(data-collection);
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-style: italic;
+    color: var(--text-light);
+    z-index: 2;
+    transform: translateZ(50px) translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    pointer-events: none;
+}
+
+.grid-card:hover::after {
+    transform: translateZ(50px) translateY(0);
+    opacity: 1;
+    color: var(--gold);
+}
+
+/* --- Luxury Mega Footer --- */
+.luxury-footer {
+    background: #020202;
+    /* Even darker than the main background for contrast */
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+    padding-top: 6rem;
+    padding-bottom: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.footer-brand .logo {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.brand-desc {
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 80%;
+    font-size: 0.95rem;
+}
+
+.footer-links h4,
+.footer-newsletter h4 {
+    margin-bottom: 1.5rem;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 1rem;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+    transform: translateX(5px);
+    /* Elegant slide-right on hover */
+}
+
+.footer-newsletter p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+/* Minimalist Newsletter Form */
+.newsletter-form {
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 0.5rem;
+    transition: border-color 0.3s ease;
+}
+
+.newsletter-form:focus-within {
+    border-bottom-color: var(--gold);
+}
+
+.newsletter-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.newsletter-form input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.newsletter-form button {
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.1rem;
+    cursor: pointer;
+    padding-left: 1rem;
+}
+
+.newsletter-form button:hover {
+    color: var(--text-light);
+}
+
+/* Footer Bottom (Legal & Copyright) */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+}
+
+.legal-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.legal-links a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.legal-links a:hover {
+    color: var(--gold);
+}
+
+/* --- Media Queries for Footer --- */
+@media screen and (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .footer-brand {
+        grid-column: span 2;
+    }
+
+    .brand-desc {
+        max-width: 60%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .footer-brand {
+        grid-column: span 1;
+    }
+
+    .brand-desc {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+/* --- Scroll Animations --- */
+.reveal {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up {
+    transform: translateY(80px);
+}
+
+.fade-left {
+    transform: translateX(-80px);
+}
+
+.fade-right {
+    transform: translateX(80px);
+}
+
+.reveal.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0);
+}
+
+/* --- Media Queries --- */
+@media screen and (max-width: 900px) {
+
+    .cursor-dot,
+    .cursor-outline {
+        display: none;
+    }
+
+    /* Disable custom cursor on mobile */
+    * {
+        cursor: auto;
+    }
+
+    .section-one header,
+    .section-two-inner-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-background-text {
+        font-size: 20vw;
+    }
+
+    .btn-container {
+        justify-content: center;
+    }
+
+    .grid-card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navlinks {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(5, 5, 5, 0.98);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+        gap: 2rem;
+        z-index: 100;
+    }
+
+    .navlinks.navlinks-active {
+        right: 0;
+    }
+
+    .hamburger {
+        display: block;
+        cursor: pointer;
+    }
+
+    .hamburger.toggle .line1 {
+        transform: rotate(-45deg) translate(-5px, 5px);
+    }
+
+    .hamburger.toggle .line2 {
+        opacity: 0;
+    }
+
+    .hamburger.toggle .line3 {
+        transform: rotate(45deg) translate(-5px, -5px);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .grid-card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-card:nth-child(1),
+    .grid-card:nth-child(3) {
+        grid-row: span 1;
+    }
+
+    .section-four-offer {
+        font-size: 3rem;
+    }
+
+    .section-four-heading {
+        font-size: 2.5rem;
+    }
+}
+
+/* --- Custom Luxury Scrollbar --- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #222;
+    /* Dark grey */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+    /* Turns gold when you grab it */
+}
+
+/* --- Infinite Marquee --- */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    background: var(--gold);
+    padding: 1.5rem 0;
+    position: relative;
+    z-index: 10;
+    transform: rotate(-2deg) scale(1.05);
+    /* Gives it an edgy, diagonal editorial look */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.marquee-content {
+    display: flex;
+    width: max-content;
+    animation: scrollText 20s linear infinite;
+}
+
+.marquee-content span {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-style: italic;
+    color: var(--bg-main);
+    /* Black text on gold background */
+    text-transform: uppercase;
+    padding-right: 2rem;
+    white-space: nowrap;
+}
+
+.marquee-content .dot {
+    font-family: var(--font-ui);
+    font-size: 1.5rem;
+    vertical-align: middle;
+}
+
+@keyframes scrollText {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+    /* Scrolls exactly half its width to loop perfectly */
+}
+
+/* Hover to pause marquee */
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+.ambient-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(0, 0, 0, 0) 60%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    /* So it doesn't block clicks */
+    z-index: 1;
+    /* Sits behind the content but above the background */
+    transition: width 0.2s, height 0.2s;
+}
+
+/* --- 2. Live Mechanical UI Clock --- */
+.live-clock {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 50%;
+    position: relative;
+    padding: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 2rem;
+    margin-right: auto;
+    /* Pushes the nav links to the right */
+}
+
+.clock-face {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-radius: 50%;
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    background: var(--text-light);
+    transform: translateX(-50%) rotate(0deg);
+    border-radius: 10px;
+}
+
+.hour-hand {
+    width: 2px;
+    height: 25%;
+    background: var(--text-muted);
+}
+
+.min-hand {
+    width: 1.5px;
+    height: 35%;
+}
+
+.second-hand {
+    width: 1px;
+    height: 40%;
+    background: var(--gold);
+    /* The sweeping second hand is gold */
+    transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44);
+    /* Gives it a realistic mechanical 'tick' bounce */
+}
+
+.center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Make the clock disappear on small mobile screens to save space */
+@media screen and (max-width: 600px) {
+    .live-clock {
+        display: none;
+    }
+}
+
+/* --- Anatomy Section --- */
+.section-anatomy {
+    background: var(--bg-surface);
+    padding: 8rem 0;
+    overflow: hidden;
+}
+
+.anatomy-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.anatomy-image {
+    width: 100%;
+    max-width: 450px;
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.8));
+    position: relative;
+    z-index: 2;
+}
+
+/* --- Interactive Hotspots --- */
+.hotspot {
+    position: absolute;
+    z-index: 10;
+    /* We use JS or inline styles to position these exactly over the image */
+}
+
+/* The Pulsing Dot */
+.hotspot-dot {
+    width: 16px;
+    height: 16px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.hotspot-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    animation: pulse 2s infinite ease-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(3.5);
+        opacity: 0;
+    }
+}
+
+/* The Hidden Content Card */
+.hotspot-content {
+    position: absolute;
+    top: 50%;
+    width: 280px;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 1.5rem;
+    border-radius: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+/* Positioning the content box based on which side of the watch it is */
+.hotspot-content.right-side {
+    left: 40px;
+    transform: translateY(-50%) translateX(-20px);
+}
+
+.hotspot-content.left-side {
+    right: 40px;
+    text-align: right;
+    transform: translateY(-50%) translateX(20px);
+}
+
+.hotspot-content h3 {
+    font-family: var(--font-heading);
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.hotspot-content p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* Hover Effect: Reveal Content */
+.hotspot:hover .hotspot-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+.hotspot:hover .hotspot-dot {
+    background: var(--text-light);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+/* --- Mobile Adjustments --- */
+@media screen and (max-width: 900px) {
+    .hotspot-content {
+        width: 200px;
+    }
+
+    .hotspot-content.left-side {
+        right: 30px;
+    }
+
+    .hotspot-content.right-side {
+        left: 30px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .hotspot-content {
+        display: none;
+        /* Hide complex hovers on very small mobile screens for cleaner UX */
+    }
+}
+
+/* --- Horizontal Scroll Vault --- */
+.section-horizontal {
+    height: 400vh;
+    /* Gives the user 4 screen heights worth of scrolling */
+    position: relative;
+    background: var(--bg-main);
+}
+
+.sticky-wrapper {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    /* Hides the horizontal overflow */
+    display: flex;
+    align-items: center;
+}
+
+.vault-intro {
+    position: absolute;
+    left: 5%;
+    top: 20%;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.vault-intro p {
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 1rem;
+}
+
+.horizontal-track {
+    display: flex;
+    height: 60vh;
+    padding-left: 30vw;
+    /* Pushes the first image right so the intro text is visible first */
+    will-change: transform;
+    /* Performance optimization */
+}
+
+.track-item {
+    width: 40vw;
+    /* Width of each gallery card */
+    height: 100%;
+    margin-right: 5vw;
+    flex-shrink: 0;
+    /* Prevents items from squishing */
+    position: relative;
+}
+
+.track-item.end-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30vw;
+}
+
+.track-item.end-item h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--gold);
+    cursor: pointer;
+    text-align: center;
+}
+
+.track-image-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    border-radius: 4px;
+}
+
+.track-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.track-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 3rem 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.track-overlay h2 {
+    font-family: var(--font-heading);
+    color: var(--text-light);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.track-overlay p {
+    color: var(--gold);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+}
+
+/* Hover Effects */
+.track-item:hover .track-image-wrapper img {
+    transform: scale(1.05);
+}
+
+.track-item:hover .track-overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Mobile adjustments */
+@media screen and (max-width: 900px) {
+    .track-item {
+        width: 70vw;
+    }
+
+    .horizontal-track {
+        padding-left: 10vw;
+    }
+
+    .vault-intro {
+        position: relative;
+        top: 0;
+        margin-bottom: 2rem;
+        width: 100vw;
+        padding-left: 10vw;
+    }
+
+    .sticky-wrapper {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+}
+
+/* --- Editorial Split-Scroll (Heritage Section) --- */
+.section-heritage {
+    background: var(--bg-main);
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.split-container {
+    display: flex;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Left Side - Sticky */
+.sticky-left {
+    width: 50%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.sticky-content {
+    max-width: 500px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Class added by JS during text change for a smooth crossfade */
+.sticky-content.fade-out {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.sticky-content h1 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(3rem, 4vw, 4.5rem);
+}
+
+.sticky-content p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* Right Side - Scrolling */
+.scroll-right {
+    width: 50%;
+    padding: 10vh 5% 10vh 0;
+    /* Top/Bottom padding gives breathing room */
+    display: flex;
+    flex-direction: column;
+    gap: 30vh;
+    /* Massive gap between images so they appear one at a time */
+}
+
+.heritage-card {
+    width: 100%;
+    height: 80vh;
+    /* Very tall, editorial image framing */
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.heritage-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8) contrast(1.1);
+    /* Deepens the mood of the images */
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+}
+
+/* Hover effect on the images */
+.heritage-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(1) contrast(1.1);
+}
+
+/* --- Mobile Adjustments (Stacks instead of split) --- */
+@media screen and (max-width: 900px) {
+    .split-container {
+        flex-direction: column;
+    }
+
+    .sticky-left {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 5rem 5%;
+        text-align: center;
+    }
+
+    .sticky-content {
+        margin: 0 auto;
+    }
+
+    .scroll-right {
+        width: 100%;
+        padding: 0 5% 5rem 5%;
+        gap: 5rem;
+    }
+
+    .heritage-card {
+        height: 60vh;
+    }
+}
+
+/* --- The Master's Loupe Section --- */
+.section-loupe {
+    background: var(--bg-main);
+    overflow: hidden;
+}
+
+.loupe-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6rem;
+}
+
+.loupe-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.loupe-text p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+}
+
+.loupe-image-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: none;
+    /* Hides the default cursor over the image */
+}
+
+#loupe-target {
+    width: 100%;
+    max-width: 550px;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
+    border-radius: 4px;
+}
+
+/* The Magnifying Glass */
+.loupe-lens {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    /* Creates the glass thickness and shadow */
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8),
+        inset 0 0 20px rgba(212, 175, 55, 0.3),
+        inset 0 0 50px rgba(0, 0, 0, 0.5);
+    background-repeat: no-repeat;
+    pointer-events: none;
+    /* Ensures the mouse events pass through to the wrapper */
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 20;
+    /* Adding a subtle backdrop filter makes the edges of the glass feel real */
+    backdrop-filter: brightness(1.2);
+}
+
+/* Reveal the loupe on hover */
+.loupe-image-wrapper:hover .loupe-lens {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* --- Mobile Adjustments --- */
+@media screen and (max-width: 900px) {
+    .loupe-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .loupe-text {
+        max-width: 100%;
+    }
+
+    .loupe-lens {
+        display: none;
+        /* Disable on mobile as touch interfaces don't support hover/drag well */
+    }
+
+    .loupe-image-wrapper {
+        cursor: auto;
+    }
+}
+
+/* --- The Luminescence Reveal Section --- */
+.section-lume {
+    background: var(--bg-main);
+    padding: 8rem 0;
+}
+
+.lume-subtext {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 1rem auto 0;
+}
+
+.lume-slider-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    height: 600px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: ew-resize; /* Shows a left-right drag cursor */
+    /* CSS Variable controlled by JS */
+    --exposure: 50%; 
+}
+
+.lume-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lume-layer img {
+    height: 90%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* 1. The Night Layer Styling (Bottom) */
+.lume-night {
+    background: #020305; /* Pitch black/blue background */
+}
+
+/* We use CSS filters to simulate a glowing watch from your day photo */
+.lume-night img {
+    filter: brightness(0.2) contrast(1.5) drop-shadow(0 0 20px rgba(0, 255, 170, 0.4));
+}
+
+/* Adds a radial dark gradient to focus the fake glow in the center */
+.night-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 20%, rgba(2,3,5,0.9) 70%);
+    pointer-events: none;
+}
+
+/* 2. The Day Layer Styling (Top) */
+.lume-day {
+    background: var(--bg-surface);
+    /* This is the magic. It clips the top image based on the CSS variable */
+    clip-path: polygon(0 0, var(--exposure) 0, var(--exposure) 100%, 0 100%);
+}
+
+/* 3. The Draggable Handle */
+.lume-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--exposure);
+    width: 2px;
+    transform: translateX(-50%);
+    pointer-events: none; /* Let the wrapper handle the mouse events */
+    z-index: 10;
+}
+
+.handle-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: var(--gold);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+}
+
+.handle-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: var(--bg-main);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    color: var(--gold);
+    font-family: var(--font-tech);
+    font-size: 1.2rem;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease;
+}
+
+.lume-slider-wrapper:active .handle-btn {
+    transform: translate(-50%, -50%) scale(0.9);
+}
+
+/* Mobile Adjustments */
+@media screen and (max-width: 900px) {
+    .lume-slider-wrapper { height: 400px; }
+}

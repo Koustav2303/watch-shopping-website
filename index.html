@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stilo | Pure Luxury</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="preloader">
+      <div class="loader-text">STILO<span class="dot">.</span></div>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div class="noise-overlay"></div>
+
+    <div class="ambient-glow"></div>
+
+    <nav id="navbar">
+      <div class="scroll-progress"></div>
+
+      <div class="nav-container">
+        <div class="logo magnetic">Stilo.</div>
+
+        <div class="live-clock magnetic">
+          <div class="clock-face">
+            <div class="hand hour-hand"></div>
+            <div class="hand min-hand"></div>
+            <div class="hand second-hand"></div>
+            <div class="center-dot"></div>
+          </div>
+        </div>
+
+        <ul class="navlinks" id="navlinks">
+          <li><a href="#Home" class="active magnetic">Home</a></li>
+          <li><a href="#Product" class="magnetic">Product</a></li>
+          <li><a href="#Arrivals" class="magnetic">Arrivals</a></li>
+          <li><a href="#Offers" class="magnetic">Offers</a></li>
+          <li><a href="#Collection" class="magnetic">Collection</a></li>
+        </ul>
+        <div class="hamburger magnetic" id="hamburger">
+          <div class="line line1"></div>
+          <div class="line line2"></div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="section-one section" id="Home">
+      <div class="hero-background-text parallax-bg">OMEGA</div>
+      <header>
+        <div class="content reveal fade-left">
+          <h3 class="subtitle">The New Standard</h3>
+          <h1 class="header-heading">Pure<br /><span>Luxury.</span></h1>
+          <h2 class="product-name">Blue Omega SA</h2>
+          <p class="header-pricing">$3,999</p>
+          <div class="btn-container">
+            <button class="prm-btn magnetic">Discover</button>
+            <button class="sec-btn magnetic">Add To Cart</button>
+          </div>
+        </div>
+        <div class="image-container reveal fade-right">
+          <div class="glow-circle"></div>
+          <img
+            src="images/omega blue.png"
+            alt="Blue Omega SA"
+            class="header-image floating"
+          />
+        </div>
+      </header>
+    </section>
+
+    <div class="marquee-container reveal fade-up">
+      <div class="marquee-content">
+        <span
+          >UNCOMPROMISING PRECISION <span class="dot">•</span> TIMELESS ELEGANCE
+          <span class="dot">•</span> MASTER CRAFTSMANSHIP
+          <span class="dot">•</span>
+        </span>
+        <span
+          >UNCOMPROMISING PRECISION <span class="dot">•</span> TIMELESS ELEGANCE
+          <span class="dot">•</span> MASTER CRAFTSMANSHIP
+          <span class="dot">•</span>
+        </span>
+      </div>
+    </div>
+
+    <section class="section-two section" id="Product">
+      <div class="section-two-container reveal fade-up">
+        <div class="section-two-inner-container">
+          <div class="image-container">
+            <img
+              src="images/product watch.png"
+              alt="Quartz Casio"
+              class="section-two-image"
+            />
+          </div>
+          <div class="content">
+            <h4 class="gold-accent">Featured Timepiece</h4>
+            <h1 class="section-two-heading">Quartz Casio</h1>
+            <p class="section-two-para">
+              Discover the elegance and precision of our Quartz Casio watch.
+              With its sleek design and dependable accuracy, it’s perfect for
+              any occasion. Elevate your style and reliability—choose Casio for
+              a timeless and accurate timepiece.
+            </p>
+            <p class="section-two-pricing">$3,499</p>
+            <button class="section-two-btn hover-sweep magnetic">
+              Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-loupe section" id="Loupe">
+      <div class="container loupe-container">
+        <div class="loupe-text reveal fade-right">
+          <h4 class="gold-accent">Microscopic Perfection</h4>
+          <h1 class="section-heading">The Master's Loupe</h1>
+          <p>
+            True luxury hides in the details invisible to the naked eye. Inspect
+            the intricate guilloché dial, the hand-applied indices, and the
+            flawless polish of the case just as our master watchmakers do.
+          </p>
+          <button
+            class="sec-btn magnetic hover-sweep"
+            style="margin-top: 2rem"
+            onclick="window.location.href = 'materials.html'"
+          >
+            Explore Materials
+          </button>
+        </div>
+
+        <div class="loupe-image-wrapper reveal fade-left">
+          <img
+            src="images/omega blue.png"
+            alt="Watch Details"
+            id="loupe-target"
+          />
+          <div class="loupe-lens" id="loupe-lens"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lume section" id="Luminescence">
+        <div class="container">
+            <div class="section-header reveal fade-up">
+                <h4 class="gold-accent">Super-LumiNova®</h4>
+                <h1 class="section-heading">Command The Dark.</h1>
+                <p class="lume-subtext">Interact with the slider below to experience absolute legibility in the deepest, darkest conditions.</p>
+            </div>
+
+            <div class="lume-slider-wrapper reveal fade-up" style="transition-delay: 0.2s;">
+                
+                <div class="lume-layer lume-night">
+                    <img src="images/omega blue.png" alt="Glowing Watch">
+                    <div class="night-overlay"></div>
+                </div>
+
+                <div class="lume-layer lume-day">
+                    <img src="images/omega blue.png" alt="Daylight Watch">
+                </div>
+
+                <div class="lume-handle">
+                    <div class="handle-line"></div>
+                    <div class="handle-btn">
+                        <span>‹</span><span>›</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-anatomy section" id="Anatomy">
+      <div class="container">
+        <div class="section-header reveal fade-up">
+          <h4 class="gold-accent">The Inner Workings</h4>
+          <h1 class="section-heading">Anatomy of a Masterpiece</h1>
+        </div>
+
+        <div class="anatomy-container reveal fade-up">
+          <img
+            src="images/omega blue.png"
+            alt="Watch Anatomy"
+            class="anatomy-image floating"
+          />
+
+          <div class="hotspot" style="top: 25%; left: 65%">
+            <div class="hotspot-dot"></div>
+            <div class="hotspot-content right-side">
+              <h3>Ceramic Bezel</h3>
+              <p>
+                Polished blue ceramic with a diving scale crafted from our
+                proprietary Liquidmetal™.
+              </p>
+            </div>
+          </div>
+
+          <div class="hotspot" style="top: 50%; left: 38%">
+            <div class="hotspot-dot"></div>
+            <div class="hotspot-content left-side">
+              <h3>Sapphire Crystal</h3>
+              <p>
+                Domed, scratch‑resistant sapphire crystal with anti‑reflective
+                treatment on both sides.
+              </p>
+            </div>
+          </div>
+
+          <div class="hotspot" style="top: 70%; left: 62%">
+            <div class="hotspot-dot"></div>
+            <div class="hotspot-content right-side">
+              <h3>Co-Axial Movement</h3>
+              <p>
+                Revolutionary escapement mechanism reducing friction for
+                unprecedented chronometric performance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-heritage" id="Heritage">
+      <div class="split-container">
+        <div class="sticky-left">
+          <div class="sticky-content">
+            <h4 class="gold-accent" id="heritage-subtitle">Phase 01</h4>
+            <h1 class="section-heading" id="heritage-title">The Forging</h1>
+            <p id="heritage-desc">
+              Every masterpiece begins in the crucible. We blend proprietary
+              alloys to create cases that withstand the test of time, pressure,
+              and elements.
+            </p>
+          </div>
+        </div>
+
+        <div class="scroll-right">
+          <div
+            class="heritage-card"
+            data-subtitle="Phase 01"
+            data-title="The Forging"
+            data-desc="Every masterpiece begins in the crucible. We blend proprietary alloys to create cases that withstand the test of time, pressure, and elements."
+          >
+            <img src="images/watch.jpg" alt="Forging process" />
+          </div>
+
+          <div
+            class="heritage-card"
+            data-subtitle="Phase 02"
+            data-title="The Assembly"
+            data-desc="Over 300 micro-components are placed by hand. Our master watchmakers assemble the movement with microscopic precision under sterile conditions."
+          >
+            <img src="images/geneve watch.jpg" alt="Assembly process" />
+          </div>
+
+          <div
+            class="heritage-card"
+            data-subtitle="Phase 03"
+            data-title="The Polishing"
+            data-desc="The final touch. Hours of meticulous hand-polishing result in the signature mirror finish that catches the light from every conceivable angle."
+          >
+            <img src="images/omega watch.jpg" alt="Polishing process" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-three section" id="Arrivals">
+      <div class="container">
+        <div class="section-header reveal fade-up">
+          <h4 class="gold-accent">Latest Additions</h4>
+          <h1 class="section-heading">New Arrivals</h1>
+        </div>
+        <div class="card-container">
+          <div
+            class="card tilt-card reveal fade-up"
+            style="transition-delay: 0.1s"
+          >
+            <div class="card-inner">
+              <div class="card-img-wrapper">
+                <img src="images/Tissot.png" class="card-image" />
+              </div>
+              <h2>Tissot</h2>
+              <p class="card-pricing">$3,988</p>
+              <button class="sec-btn ghost">Discover</button>
+            </div>
+          </div>
+          <div
+            class="card tilt-card reveal fade-up"
+            style="transition-delay: 0.3s"
+          >
+            <div class="card-inner">
+              <div class="card-img-wrapper">
+                <img src="images/Klassc.png" class="card-image" />
+              </div>
+              <h2>Klassc</h2>
+              <p class="card-pricing">$3,499</p>
+              <button class="sec-btn ghost">Discover</button>
+            </div>
+          </div>
+          <div
+            class="card tilt-card reveal fade-up"
+            style="transition-delay: 0.5s"
+          >
+            <div class="card-inner">
+              <div class="card-img-wrapper">
+                <img src="images/citizen.png" class="card-image" />
+              </div>
+              <h2>Citizen</h2>
+              <p class="card-pricing">$3,999</p>
+              <button class="sec-btn ghost">Discover</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-four section" id="Offers">
+      <div class="section-four-container parallax">
+        <div class="content reveal fade-up">
+          <h1 class="section-four-offer">50% Off</h1>
+          <h1 class="section-four-heading">The Master Collection</h1>
+          <p class="offer-subtext">
+            Limited time offer on exclusively selected timepieces.
+          </p>
+          <button class="section-four-btn hover-sweep magnetic">
+            Shop Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-five section" id="Collection">
+      <div class="container">
+        <div class="section-header reveal fade-up">
+          <h4 class="gold-accent">Curated For You</h4>
+          <h1 class="section-heading">Collections</h1>
+        </div>
+        <div class="grid-card-container reveal fade-up">
+          <div class="grid-card tilt-card" data-collection="Rado">
+            <div class="grid-inner"></div>
+          </div>
+          <div class="grid-card tilt-card" data-collection="Geneve">
+            <div class="grid-inner"></div>
+          </div>
+          <div class="grid-card tilt-card" data-collection="Tissot">
+            <div class="grid-inner"></div>
+          </div>
+          <div class="grid-card tilt-card" data-collection="Cartier">
+            <div class="grid-inner"></div>
+          </div>
+          <div class="grid-card tilt-card" data-collection="Omega">
+            <div class="grid-inner"></div>
+          </div>
+          <div class="grid-card tilt-card" data-collection="Fitron">
+            <div class="grid-inner"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-horizontal" id="Vault">
+      <div class="sticky-wrapper">
+        <div class="vault-intro">
+          <h4 class="gold-accent">The Vault</h4>
+          <h1 class="section-heading">Masterpieces.</h1>
+          <p>Scroll to explore our most exclusive timepieces.</p>
+        </div>
+
+        <div class="horizontal-track">
+          <div class="track-item">
+            <div class="track-image-wrapper">
+              <img src="images/watch.jpg" alt="Vault Watch 1" />
+              <div class="track-overlay">
+                <h2>The Obsidian Tourbillon</h2>
+                <p>Limited to 50 pieces worldwide.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="track-item">
+            <div class="track-image-wrapper">
+              <img src="images/rado watch.jpg" alt="Vault Watch 2" />
+              <div class="track-overlay">
+                <h2>Rose Gold Chronograph</h2>
+                <p>Forged in 18k proprietary rose gold.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="track-item">
+            <div class="track-image-wrapper">
+              <img src="images/cartier watch.jpg" alt="Vault Watch 3" />
+              <div class="track-overlay">
+                <h2>Sapphire Skeleton</h2>
+                <p>A completely transparent horological marvel.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="track-item end-item">
+            <h2 class="magnetic">Discover The Full Archive</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="luxury-footer section">
+      <div class="container reveal fade-up">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo magnetic">Stilo.</div>
+            <p class="brand-desc">
+              Defining the aesthetics of haute horlogerie since 1998. Precision,
+              heritage, and uncompromising luxury.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <h4 class="gold-accent">Explore</h4>
+            <ul>
+              <li><a href="#Product" class="magnetic">Timepieces</a></li>
+              <li><a href="#Arrivals" class="magnetic">New Arrivals</a></li>
+              <li>
+                <a href="#Collection" class="magnetic">Master Collection</a>
+              </li>
+              <li><a href="#" class="magnetic">Our Heritage</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4 class="gold-accent">Client Care</h4>
+            <ul>
+              <li><a href="#" class="magnetic">Watch Servicing</a></li>
+              <li><a href="#" class="magnetic">Authenticity</a></li>
+              <li><a href="#" class="magnetic">Find a Boutique</a></li>
+              <li><a href="#" class="magnetic">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-newsletter">
+            <h4 class="gold-accent">The Inner Circle</h4>
+            <p>
+              Subscribe to receive exclusive access to limited editions, private
+              events, and horological news.
+            </p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Your Email Address" required />
+              <button type="submit" class="magnetic">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="copyright">
+            &copy; 2026 Stilo. Designed by KOUSTAV. All rights reserved.
+          </p>
+          <div class="legal-links">
+            <a href="#" class="magnetic">Privacy Policy</a>
+            <a href="#" class="magnetic">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
